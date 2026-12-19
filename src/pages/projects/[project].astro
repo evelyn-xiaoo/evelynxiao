@@ -22,10 +22,13 @@ const projectsDir = path.resolve('./src/components/projects');
 const projectFile = path.join(projectsDir, `${project}.json`);
 const projectData = JSON.parse(fs.readFileSync(projectFile, 'utf-8'));
 
-import background from "../../../public/home-background.png"
 ---
 
-<Layout>
+<Layout
+    title={projectName}
+	description="Welcome page for Evelyn Xiao's personal website"
+	background="home"
+>
     <main>
         <div id="box" class="row">
             <div>

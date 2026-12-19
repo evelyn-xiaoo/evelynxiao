@@ -1,0 +1,11 @@
+.background-home {
+    background-image: url("/backgrounds/home-background.png");
+}
+
+.background-projects {
+  background-image: url("/backgrounds/projects-background.png");
+}
+
+.background-aboutme {
+  background-image: url("/backgrounds/aboutMe-background.png");
+}
