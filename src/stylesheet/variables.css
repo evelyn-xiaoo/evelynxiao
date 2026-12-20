@@ -1,3 +1,5 @@
+/* Images for page backgrounds*/
+
 .background-home {
     background-image: url("/backgrounds/home-background.png");
 }
@@ -9,3 +11,4 @@
 .background-aboutme {
   background-image: url("/backgrounds/aboutMe-background.png");
 }
+
