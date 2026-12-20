@@ -6,7 +6,11 @@ import ProjectWindow from "../components/ProjectWindow.astro";
 const currentPath = Astro.url.pathname;
 ---
 
-<Layout>
+<Layout
+    title="Projects💻"
+	description="=Evelyn Xiao's projects!"
+	background="projects"
+>
     <!-- Pass currentPath to the ProjectWindow component -->
     <ProjectWindow currentPage={currentPath} />
 </Layout>
