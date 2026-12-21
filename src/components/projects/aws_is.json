@@ -6,6 +6,6 @@
     "how": "By utilizing HTML/CSS, TypeScript, and the Angular framework, I developed the front-end of the web application. I also collaborated with Quest's UI/UX team to integrate the company's branding into the design. For the backend, I leveraged REST APIs and DynamoDB API to push form data to AWS DynamoDB, manage schedule modifications, and retrieve schedule information. To automate scheduling across multiple AWS accounts, I implemented a Hub-and-Spoke model, allowing a central hub account to manage schedules for designated spoke accounts. Deployment and configuration were automated using AWS CloudFormation templates within a Terraform Infrastructure-as-Code (IaC) pipeline, streamlining resource management across Quest's 250+ AWS accounts.",
     "future": "Due to the time constraint, I was unable to see this project to deployment. I ended with the project by showcasing it to the leadership team, which included the CIO and the head of DevSecOps, at the end of my internship. I presented my project and realistic data to demonstrate the impact of this project. For example, if we were to shut down all non-production environments (from 12am Saturdays to 8pm Sundays), it would be an estimated 25% of savings. After my presentation, the leadership team discussed further developing this project and potentially expanding it to Quest's other cloud operational platforms.",
     "tools": ["HTML/CSS", "Typescript", "Angular", "AWS"],
-    "banner": "public/aws_is/AWS.png", 
+    "banner": "src/assets/projects/aws_is/AWS.png", 
     "slug": "aws_is"
 }

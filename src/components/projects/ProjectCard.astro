@@ -1,0 +1,31 @@
+---
+import ProjectTag from "./ProjectTag.astro";
+
+const {banner, tags, title, description} = Astro.props;
+---
+
+<div class="project-card">
+    <div class="project-info">
+        <img class="project-image" src={banner}>
+        <div class="project-tags">
+            <ProjectTag></ProjectTag>
+        </div>
+        <h1 class="project-title">{title}</h1>
+        <p class="project-description">{description}</p>
+    </div>
+</div>
+
+<style>
+    .project-card {
+        padding: 16px;
+        background-color: aliceblue;
+    }
+
+    .project-image {
+        height: 30%;
+    }
+    
+    .project-description {
+        overflow: scroll;
+    }
+</style>

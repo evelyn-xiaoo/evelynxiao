@@ -1,8 +1,18 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import CollectionGrid from "../components/collection/CollectionGrid.astro"
-import ProjectCollection from "../components/projects/ProjectCollection.astro";
+import ProjectCard from "../components/projects/ProjectCard.astro";
 
+import fs from 'fs';
+import path from 'path';
+
+const projectsDir = path.resolve('./src/components/projects');
+const projectFiles = fs.readdirSync(projectsDir).filter(file => file.endsWith('.json'));
+
+const projects = projectFiles.map(file => {
+  const projectData = JSON.parse(fs.readFileSync(path.join(projectsDir, file), 'utf-8'));
+  return projectData;
+});
 ---
 
 <Layout
@@ -10,7 +20,22 @@ import ProjectCollection from "../components/projects/ProjectCollection.astro";
 	description="=Evelyn Xiao's projects!"
 	background="projects"
 >
-    <CollectionGrid>
-        <ProjectCollection/>
-    </CollectionGrid>
+    <div class="project-container">
+        <CollectionGrid>
+            {projects.map((project) => (
+                <ProjectCard
+                    banner={project.banner}
+                    title={project.title}
+                    description={project.description}
+                ></ProjectCard>      
+            ))}
+        </CollectionGrid>
+    </div>
 </Layout>
+
+<style>
+    .project-container {
+        padding: 2rem;
+        justify-content: center;
+    }
+</style>
