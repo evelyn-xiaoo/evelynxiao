@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import 'bootstrap/dist/css/bootstrap.min.css';
-import ProjectWindow from "../components/ProjectWindow.astro";
+import CollectionGrid from "../components/collection/CollectionGrid.astro"
+import ProjectCollection from "../components/projects/ProjectCollection.astro";
 
 const currentPath = Astro.url.pathname;
 ---
@@ -11,6 +11,7 @@ const currentPath = Astro.url.pathname;
 	description="=Evelyn Xiao's projects!"
 	background="projects"
 >
-    <!-- Pass currentPath to the ProjectWindow component -->
-    <ProjectWindow currentPage={currentPath} />
+    <CollectionGrid>
+        <ProjectCollection currentPage={currentPath} />
+    </CollectionGrid>
 </Layout>
