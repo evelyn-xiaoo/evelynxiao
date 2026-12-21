@@ -1,0 +1,28 @@
+---
+
+---
+
+<div class="collection-grid">
+    <slot/>
+</div>
+
+<style>
+    .collection-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+    }
+
+    @media (max-width: 1199px) {
+        .collection-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @media (max-width: 767px) {
+        .collection-grid {
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+    }
+</style>
