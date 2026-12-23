@@ -1,31 +1,52 @@
 ---
 import ProjectTag from "./ProjectTag.astro";
 
-const {banner, tags, title, description} = Astro.props;
+const {banner, tags, title, description, destination} = Astro.props;
 ---
 
-<div class="project-card">
-    <div class="project-info">
-        <img class="project-image" src={banner}>
-        <div class="project-tags">
-            <ProjectTag></ProjectTag>
-        </div>
-        <h1 class="project-title">{title}</h1>
-        <p class="project-description">{description}</p>
+<a href={`/projects/${destination}`} class="project-card">
+    <img class="project-image" src={banner}>
+    <div class="project-tags">
+        <ProjectTag></ProjectTag>
     </div>
-</div>
+    <h1 class="project-title">{title}</h1>
+    <p class="project-description">{description}</p>
+</a>
 
 <style>
     .project-card {
+        width: 100%;
+        aspect-ratio: 4 / 3;
         padding: 16px;
         background-color: aliceblue;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        text-decoration: none;
+        color: inherit;
+        cursor: pointer;
+    }
+
+    .project-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.15);
     }
 
     .project-image {
-        height: 30%;
+        width: 100%;
+        height: 60%;
+        object-fit: cover;
+    }
+
+    .project-title {
+        white-space: nowrap;
+        overflow: hidden;
+        min-width: 0;
     }
     
     .project-description {
-        overflow: scroll;
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
     }
 </style>
