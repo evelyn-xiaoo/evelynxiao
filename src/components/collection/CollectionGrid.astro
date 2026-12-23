@@ -8,10 +8,14 @@
 
 <style>
     .collection-grid {
-        display: grid;
-        grid-template-columns: repeat(3, auto);
+        display: flex;
+        flex-wrap: wrap;
         gap: 24px;
         justify-content: center;
+    }
+
+    .collection-grid > :global(*) {
+        flex: 0 0 calc((100% - 48px) / 3);
     }
 
     @media (max-width: 1199px) {
