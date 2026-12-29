@@ -27,6 +27,9 @@ const NavBar = ({ currentPage }) => {
               <a className={currentPage === '/projects' ? 'nav-link active-self' : 'nav-link'} href="/projects">Projects</a>
             </li>
             <li className="nav-item">
+              <a className={currentPage === '/experiences' ? 'nav-link active-self' : 'nav-link'} href="/experiences">Experiences</a>
+            </li>
+            <li className="nav-item">
               <a className={currentPage === '/aboutme' ? 'nav-link active-self' : 'nav-link'} href="/aboutme">About Me</a>
             </li>
           </ul>
