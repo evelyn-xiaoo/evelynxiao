@@ -1,12 +1,61 @@
+
 {
-    "title": "Snipe",
-    "description": "A mobile-app game ",
-    "why": "This is my first project working with Swift. I knew I wanted to create something in the mobile-app format as I hope to pursue a career in iOS development. Many of my initial ideas were based on social media as that is what I and a majority of other people use our phones for. We like sharing with friends and family what we are up to and social media has been a game-changing platform to do so, but it has become unrealistic with people showing only the good parts of their lives. Snipe eliminates this by putting the camera in other people’s hands. ",
-    "what": "Snipe is run by you and your friends. There are two game modes: Target and Free-For-All. Target assigns you a person you must take at most 3 photos of while Free-For-All allows you to submit one photo of each person. At the decided voting day of the week, players vote on the best photo. The person that is the subject of the winning photo gets a “death” recorded on the leaderboard while the person who took the photo will get a “kill”. All submitted photos of yourself are available to you in the private section of your profile where you can publicize them if you wish.",
-    "tools": ["Figma", "Swift", "Xcode", "Firebase"],
-    "banner": "src/assets/projects/snipe/snipe-banner.png",
-    "images": ["src/assets/snipe/snipe-1.png", "src/assets/snipe/snipe-2.png", "src/assets/snipe/snipe-3.png", "src/assets/snipe/snipe-4.png", "src/assets/snipe/snipe-5.png", "src/assets/snipe/snipe-6.png", "src/assets/snipe/snipe-7.png", "src/assets/snipe/snipe-8.png"],
-    "captions": ["Snipe Home", "Snipe Profile", "Snipe Game", "Snipe Game", "Snipe Game", "Snipe Game", "Snipe Game", "Snipe Game"],
-    "slug": "snipe",
-    "tags": ["Personal project", "Mobile app"]
+  "title": "Snipe",
+  "description": "A social mobile game where friends compete to capture photos of one another.",
+  "why": "This was my first project working with Swift. I knew I wanted to create something in the mobile application space because I was interested in pursuing a career in iOS development. Many of my initial ideas were centered around social media and how people use their phones to share experiences with friends and family. However, I wanted to explore a different approach to sharing moments. Snipe puts the camera in other people's hands, encouraging friends to capture candid moments rather than only sharing carefully curated experiences.",
+  "what": "Snipe is a social game played among friends with two game modes: Target and Free-for-All. Target assigns each player another person to photograph, with a limit of three photos. Free-for-All allows players to submit one photo of each person. On a designated voting day, players vote for their favorite photos. The person featured in the winning photo receives a 'death' on the leaderboard, while the photographer earns a 'kill'. Photos submitted of each player are stored in a private section of their profile, where they can choose whether to make them public.",
+  "tools": [
+    "Figma",
+    "Swift",
+    "Xcode",
+    "Firebase"
+  ],
+  "banner": "src/assets/projects/snipe/snipe-banner.png",
+  "images": [
+    "src/assets/snipe/snipe-1.png",
+    "src/assets/snipe/snipe-2.png",
+    "src/assets/snipe/snipe-3.png",
+    "src/assets/snipe/snipe-4.png",
+    "src/assets/snipe/snipe-5.png",
+    "src/assets/snipe/snipe-6.png",
+    "src/assets/snipe/snipe-7.png",
+    "src/assets/snipe/snipe-8.png"
+  ],
+  "captions": [
+    "Snipe Home",
+    "Snipe Profile",
+    "Snipe Game",
+    "Snipe Game",
+    "Snipe Game",
+    "Snipe Game",
+    "Snipe Game",
+    "Snipe Game"
+  ],
+  "id": "snipe",
+  "tags": [
+    "Hackathon",
+    "Mobile Application"
+  ],
+  "status": "Hackathon Prototype",
+  "relatedExperience": null,
+  "contributions": [
+    "Helped establish the initial technical structure of the iOS application.",
+    "Took on technical leadership responsibilities as the team member with the most mobile development experience.",
+    "Helped teammates set up their development environments and workflows.",
+    "Organized development work so team members could work on separate features.",
+    "Used GitHub to manage contributions and merge work from different team members.",
+    "Helped integrate independently developed screens and features."
+  ],
+  "challengesAndLearnings": [
+    "Experienced collaborative software development under a strict hackathon deadline.",
+    "Learned how to coordinate parallel development while maintaining a consistent application structure.",
+    "Developed leadership skills by helping teammates get started and organizing technical work.",
+    "Gained experience resolving integration issues and combining contributions from multiple developers."
+  ],
+  "outcome": "Developed an early mobile application prototype during Northeastern University's HackBeanpot hackathon. The experience was an important introduction to collaborative development, technical leadership, and integrating contributions from an entire team.",
+  "futurePlans": "The project may be revisited in the future, potentially with a redesigned implementation. There are currently no committed plans to continue development.",
+  "links": {
+    "github": "https://github.com/evelyn-xiaoo/snipe-hbp",
+    "demo": null
+  }
 }
