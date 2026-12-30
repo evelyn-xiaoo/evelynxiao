@@ -1,0 +1,26 @@
+---
+interface Props {
+  tags: string[];
+}
+
+const {tags} = Astro.props
+---
+
+<div class="tag-container">
+    {tags.map((tag) => {
+        <span class="tag">
+            <p>{tag}</p>
+        </span>
+    })}
+</div>
+
+<style>
+    .tag-container {
+        background-color: bisque;
+        width: 100%;
+    }
+
+    .tag {
+        
+    }
+</style>

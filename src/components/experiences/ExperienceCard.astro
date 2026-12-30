@@ -1,13 +1,60 @@
 ---
+import Tag from "../collection/Tag.astro";
 
+const {logo, tags, title, company, start, end} = Astro.props;
 ---
 
-<a class="experience-card">
-
-</a>
+<div class="experience-div">
+    <p class="experience-date">
+        {start} - {end}
+    </p>
+    <a class="experience-card">
+        <img class="experience-logo" src={logo}>
+        <div class="experience-info">
+            <h2>{title}</h2>
+            <h2>{company}</h2>
+            <Tag tags={tags}></Tag>
+        </div>
+    </a>
+</div>
 
 <style>
+    .experience-div {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .experience-date {
+        padding-left: 5px;
+        padding-top: 5px;
+        margin: 0;
+    }
+
     .experience-card {
-        
+        background-color: white;
+        display: flex;
+        flex-direction: row;
+        align-content: space-between;
+        overflow: hidden;
+        text-decoration: none;
+        color: inherit;
+        cursor: pointer;
+        border-radius: 15px;
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+    .experience-logo {
+        width: 15%;
+        margin: 20px;
+    }
+
+    .experience-info {
+        display: flex;
+        flex-direction: column;
+        flex-grow: 2;
+        margin: 20px;
+        justify-content: center;
     }
 </style>

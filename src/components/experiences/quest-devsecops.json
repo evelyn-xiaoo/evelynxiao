@@ -1,11 +1,11 @@
 {  
   "id": "quest-devsecops-intern",
-  "company": "Quest",
-  "logo": "/experiences/quest.png",
-  "title": "DevSecOps Intern",
-  "type": "Internship",
-  "startDate": "",
-  "endDate": "",
+  "company": "Quest Diagnostics Incorporation",
+  "logo": "src/assets/experiences/quest.png",
+  "title": "DevSecOps",
+  "tags": ["Internship"],
+  "start": "June",
+  "end": "August 2024",
   "projects": [],
   "reflection": "" 
 }
