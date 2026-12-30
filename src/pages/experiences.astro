@@ -1,5 +1,18 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import ListGrid from "../components/collection/ListGrid.astro";
+import ExperienceCard from "../components/experiences/ExperienceCard.astro";
+
+import fs from 'fs';
+import path from 'path';
+
+const experiencesDir = path.resolve('./src/components/experiences');
+const experienceFiles = fs.readdirSync(experiencesDir).filter(file => file.endsWith('.json'));
+
+const experiences = experienceFiles.map(file => {
+  const experienceData = JSON.parse(fs.readFileSync(path.join(experiencesDir, file), 'utf-8'));
+  return experienceData;
+});
 ---
 
 <Layout
@@ -7,5 +20,28 @@ import Layout from "../layouts/Layout.astro";
     description="Evelyn Xiao's experiences"
     background="projects"
 >
-
+    <div class="experiences-container">
+        <ListGrid>
+            {experiences.map((experience) => (
+                <ExperienceCard
+                    logo={experience.logo}
+                    tags={experience.tags}
+                    title={experience.title}
+                    company={experience.company}
+                    start={experience.start}
+                    end={experience.end}
+                ></ExperienceCard>      
+            ))}
+        </ListGrid>
+    </div>
 </Layout>
+
+<style>
+    .experiences-container {
+        padding-top: 60px;
+        padding-bottom: 60px;
+        padding-left: 150px;
+        padding-right: 150px;
+        justify-content: center;
+    }
+</style>

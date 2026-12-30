@@ -1,11 +1,11 @@
 {
   "id": "bose-mobile-applications-engineer",
-  "company": "Bose",
-  "logo": "/experiences/bose.png",
+  "company": "Bose Corporation",
+  "logo": "src/assets/experiences/bose.png",
   "title": "Mobile Applications Engineer Co-op",
-  "type": "Co-op",
-  "startDate": "",
-  "endDate": "",
+  "tags": ["Co-op"],
+  "start": "July",
+  "end": "December 2025",
   "projects": [],
   "reflection": ""
 }

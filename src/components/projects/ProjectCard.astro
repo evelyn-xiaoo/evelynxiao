@@ -1,5 +1,5 @@
 ---
-import ProjectTag from "./ProjectTag.astro";
+import Tag from "../collection/Tag.astro";
 
 const {banner, tags, title, description, destination} = Astro.props;
 ---
@@ -7,7 +7,7 @@ const {banner, tags, title, description, destination} = Astro.props;
 <a href={`/projects/${destination}`} class="project-card">
     <img class="project-image" src={banner}>
     <div class="project-tags">
-        <ProjectTag></ProjectTag>
+        <Tag tags={tags}></Tag>
     </div>
     <h1 class="project-title">{title}</h1>
     <p class="project-description">{description}</p>
