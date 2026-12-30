@@ -1,14 +1,14 @@
 ---
 import Tag from "../collection/Tag.astro";
 
-const {logo, tags, title, company, start, end} = Astro.props;
+const {logo, tags, title, company, start, end, destination} = Astro.props;
 ---
 
 <div class="experience-div">
     <p class="experience-date">
         {start} - {end}
     </p>
-    <a class="experience-card">
+    <a class="experience-card" href={`/experiences/${destination}`}>
         <img class="experience-logo" src={logo}>
         <div class="experience-info">
             <h2>{title}</h2>

@@ -1,13 +1,46 @@
+
 {
   "id": "bose-mobile-applications-engineer",
   "company": "Bose Corporation",
   "logo": "src/assets/experiences/bose.png",
   "title": "Mobile Applications Engineer Co-op",
+  "team": "MAUI - Team Carbon/Krypton",
   "tags": ["Co-op"],
   "start": "July",
   "startYear": 2025,
   "end": "December 2025",
   "endYear": 2025,
-  "projects": [],
-  "reflection": ""
+  "overview": "Worked across mobile application development, Bluetooth connectivity, and embedded systems as part of Bose's MAUI organization. Contributed to three projects involving marketing analytics, mobile framework evaluation, and wireless accessory configuration.",
+  "contributions": [
+    "Investigated URL structures and implemented UTM tracking parameters to support marketing analytics across regional platforms.",
+    "Documented application navigation paths, existing URLs, and proposed tracking changes in Confluence.",
+    "Developed proof-of-concept mobile applications using Jetpack Compose, SwiftUI, and Kotlin to explore native and cross-platform development approaches.",
+    "Integrated Bose's Bluetooth SDK to discover nearby devices and retrieve device information.",
+    "Adapted Apple's C-based Wireless Accessory Configuration implementation to work with Bose in-home products.",
+    "Integrated network discovery and Bose firmware interfaces to retrieve and apply Wi-Fi credentials.",
+    "Developed a sample iOS application demonstrating a simplified accessory onboarding experience."
+  ],
+  "projects": [
+    "utm-implementation",
+    "berlin-proof-of-concept",
+    "wireless-accessory-configuration"
+  ],
+  "tools": [
+    "Swift",
+    "SwiftUI",
+    "Kotlin",
+    "Jetpack Compose",
+    "C",
+    "C++",
+    "Linux",
+    "Avahi",
+    "Protocol Buffers",
+    "Git",
+    "GitHub",
+    "Proxyman"
+  ],
+  "impact": "Developed three project deliverables, including a working WAC proof of concept demonstrating the feasibility of simplifying Bose accessory onboarding without requiring manual Wi-Fi password entry.",
+  "reflection": "Expanded from mobile application development into embedded systems and firmware engineering. Developed experience debugging across software and hardware layers, collaborating across engineering disciplines, documenting technical findings, and navigating unfamiliar technologies.",
+  "slug": "bose-mobile"
+
 }

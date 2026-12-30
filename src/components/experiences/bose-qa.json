@@ -1,13 +1,29 @@
+
 {
-    "id": "bose-embedded-software-qa-engineer",
-    "company": "Bose Corporation",
-    "logo": "src/assets/experiences/bose.png",
-    "title": "Embedded Software Quality Assurance Engineer",
-    "tags": ["Co-op"],
-    "start": "June 2026",
-    "startYear": 2026,
-    "end": "Present",
-    "endYear": null,
-    "projects": [],
-    "reflection": ""
+  "id": "bose-embedded-software-qa-engineer",
+  "company": "Bose Corporation",
+  "logo": "src/assets/experiences/bose.png",
+  "title": "Embedded Software Quality Assurance Engineer",
+  "team": "SEA&P",
+  "tags": ["Full-time"],
+  "start": "June",
+  "startYear": 2026,
+  "end": "Present",
+  "endYear": null,
+  "overview": "Work on software quality assurance for Bose products, focusing on manual testing, test automation, and investigating software changes to maintain product quality.",
+  "contributions": [
+    "Perform manual testing on Bose products to identify and investigate software defects.",
+    "Work with internal testing tools as the team transitions toward more automated testing workflows.",
+    "Leverage AI-powered internal tools to investigate code changes, understand their impact on existing tests, and support defect identification and investigation."
+  ],
+  "projects": [],
+  "tools": [
+    "Confluence",
+    "GitHub",
+    "Internal testing tools",
+    "Internal AI tools"
+  ],
+  "impact": "",
+  "reflection": "",
+  "slug": "bose-qa"
 }

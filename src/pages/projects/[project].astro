@@ -16,7 +16,6 @@ export async function getStaticPaths() {
   return paths;
 }
 
-const { projectName } = Astro.props;
 const { project } = Astro.params;
 const projectsDir = path.resolve('./src/components/projects');
 const projectFile = path.join(projectsDir, `${project}.json`);
@@ -25,8 +24,8 @@ const projectData = JSON.parse(fs.readFileSync(projectFile, 'utf-8'));
 ---
 
 <Layout
-    title={projectName}
-	description="Welcome page for Evelyn Xiao's personal website"
+    title={project.title}
+	description=`Project page for ${project.title}`
 	background="home"
 >
     <main>
@@ -35,7 +34,7 @@ const projectData = JSON.parse(fs.readFileSync(projectFile, 'utf-8'));
                 <h1>{projectData.title}</h1>
             </div>
             <div>
-                <img src={ projectData.banner } alt={projectData.banner}/>
+                <img src=`../${ projectData.banner }` alt={projectData.banner}/>
             </div>
         </div>
        

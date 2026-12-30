@@ -1,13 +1,38 @@
-{  
+
+{
   "id": "quest-devsecops-intern",
-  "company": "Quest Diagnostics Incorporation",
+  "company": "Quest Diagnostics Incorporated",
   "logo": "src/assets/experiences/quest.png",
-  "title": "DevSecOps",
+  "title": "DevSecOps Intern",
+  "team": "DevSecOps",
   "tags": ["Internship"],
   "start": "June",
   "startYear": 2024,
   "end": "August 2024",
   "endYear": 2024,
-  "projects": [],
-  "reflection": "" 
+  "overview": "Worked with the DevSecOps team to develop cloud operations solutions, focusing on automating AWS resource management and reducing unnecessary cloud infrastructure costs.",
+  "contributions": [
+    "Developed the front-end of an AWS Instance Scheduler web application using Angular and TypeScript.",
+    "Integrated REST APIs and DynamoDB to support schedule submissions, modifications, and retrieval.",
+    "Implemented a Hub-and-Spoke model to support scheduling across more than 250 AWS accounts.",
+    "Collaborated with the UI/UX team to incorporate company branding into the application.",
+    "Presented the working prototype and estimated cost-saving opportunities to Quest leadership, including the CIO and head of DevSecOps."
+  ],
+  "projects": [
+    "aws-instance-scheduler"
+  ],
+  "tools": [
+    "HTML",
+    "CSS",
+    "TypeScript",
+    "Angular",
+    "AWS",
+    "DynamoDB",
+    "REST APIs",
+    "Terraform",
+    "AWS CloudFormation"
+  ],
+  "impact": "Demonstrated a potential 25% savings opportunity by scheduling non-production environments to shut down during specified periods. The project received interest from leadership for further development and potential expansion to other cloud operational platforms.",
+  "reflection": "To be developed.",
+  "slug": "quest-devsecops"
 }

@@ -1,0 +1,48 @@
+---
+// filepath: /Users/evelynxiao/Desktop/experiences/Website/evelynxiao/src/pages/experiences/[experience].astro
+import fs from 'fs';
+import path from 'path';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const experiencesDir = path.resolve('./src/components/experiences');
+  const experienceFiles = fs.readdirSync(experiencesDir).filter(file => file.endsWith('.json'));
+
+  const paths = experienceFiles.map(file => {
+    const experienceData = JSON.parse(fs.readFileSync(path.join(experiencesDir, file), 'utf-8'));
+    return { params: { experience: experienceData.id } };
+  });
+
+  return paths;
+}
+const { experience } = Astro.params;
+const experiencesDir = path.resolve('./src/components/experiences');
+const experienceFiles = fs.readdirSync(experiencesDir).filter(file => file.endsWith('.json'));
+const experienceData = experienceFiles
+  .map(file => JSON.parse(fs.readFileSync(path.join(experiencesDir, file), 'utf-8')))
+  .find(data => data.id === experience);
+
+if (!experienceData) {
+  throw new Error(`Experience not found: ${experience}`);
+}
+
+---
+
+<Layout
+    title={experienceData.id}
+	description=`Experience page for ${experienceData.title}`
+	background="home"
+>
+    <main>
+        <div id="box" class="row">
+            <div>
+                <h1>{experienceData.title}</h1>
+            </div>
+            <div>
+                <img src=`../${ experienceData.logo }` alt={experienceData.logo}/>
+            </div>
+        </div>
+       
+        <p>{experienceData.team}</p>
+    </main>
+</Layout>
