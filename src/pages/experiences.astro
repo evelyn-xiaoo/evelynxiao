@@ -9,10 +9,21 @@ import path from 'path';
 const experiencesDir = path.resolve('./src/components/experiences');
 const experienceFiles = fs.readdirSync(experiencesDir).filter(file => file.endsWith('.json'));
 
-const experiences = experienceFiles.map(file => {
-  const experienceData = JSON.parse(fs.readFileSync(path.join(experiencesDir, file), 'utf-8'));
-  return experienceData;
-});
+const experiences = experienceFiles
+    .map(file => {
+        const experienceData = JSON.parse(fs.readFileSync(path.join(experiencesDir, file), 'utf-8'));
+        return experienceData;
+    })
+    .sort((a, b) => {
+        const monthA = new Date(`${a.start} 1, 2000`).getMonth();
+        const monthB = new Date(`${b.start} 1, 2000`).getMonth();
+
+        const dateA = new Date(a.startYear, monthA);
+        const dateB = new Date(b.startYear, monthB);
+
+        return dateB.getTime() - dateA.getTime();
+    })
+;
 ---
 
 <Layout
