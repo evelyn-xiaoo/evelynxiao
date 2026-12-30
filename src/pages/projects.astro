@@ -1,12 +1,56 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import 'bootstrap/dist/css/bootstrap.min.css';
-import ProjectWindow from "../components/ProjectWindow.astro";
+import CollectionGrid from "../components/collection/CollectionGrid.astro"
+import ProjectCard from "../components/projects/ProjectCard.astro";
 
-const currentPath = Astro.url.pathname;
+import fs from 'fs';
+import path from 'path';
+
+const projectsDir = path.resolve('./src/components/projects');
+const projectFiles = fs.readdirSync(projectsDir).filter(file => file.endsWith('.json'));
+
+const projects = projectFiles.map(file => {
+  const projectData = JSON.parse(fs.readFileSync(path.join(projectsDir, file), 'utf-8'));
+  return projectData;
+});
 ---
 
-<Layout>
-    <!-- Pass currentPath to the ProjectWindow component -->
-    <ProjectWindow currentPage={currentPath} />
+<Layout
+    title="Projects💻"
+	description="=Evelyn Xiao's projects!"
+	background="projects"
+>
+    <div class="project-container">
+        <CollectionGrid>
+            {projects.map((project) => (
+                <ProjectCard
+                    banner={project.banner}
+                    title={project.title}
+                    description={project.description}
+                    destination={project.id}
+                    tags={project.tags}
+                ></ProjectCard>      
+            ))}
+        </CollectionGrid>
+    </div>
 </Layout>
+
+<style>
+    .project-container {
+        padding: 60px;
+        display: flex;
+        justify-content: center;
+    }
+
+    @media (max-width: 1024px) {
+        .project-container {
+            padding: 50px 40px;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .project-container {
+            padding: 32px 20px;
+        }
+    }
+</style>

@@ -1,0 +1,69 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ListGrid from "../components/collection/ListGrid.astro";
+import ExperienceCard from "../components/experiences/ExperienceCard.astro";
+
+import fs from 'fs';
+import path from 'path';
+
+const experiencesDir = path.resolve('./src/components/experiences');
+const experienceFiles = fs.readdirSync(experiencesDir).filter(file => file.endsWith('.json'));
+
+const experiences = experienceFiles
+    .map(file => {
+        const experienceData = JSON.parse(fs.readFileSync(path.join(experiencesDir, file), 'utf-8'));
+        return experienceData;
+    })
+    .sort((a, b) => {
+        const monthA = new Date(`${a.start} 1, 2000`).getMonth();
+        const monthB = new Date(`${b.start} 1, 2000`).getMonth();
+
+        const dateA = new Date(a.startYear, monthA);
+        const dateB = new Date(b.startYear, monthB);
+
+        return dateB.getTime() - dateA.getTime();
+    })
+;
+---
+
+<Layout
+    title="Experiences"
+    description="Evelyn Xiao's experiences"
+    background="projects"
+>
+    <div class="experiences-container">
+        <ListGrid>
+            {experiences.map((experience) => (
+                <ExperienceCard
+                    logo={experience.logo}
+                    tags={experience.tags}
+                    title={experience.title}
+                    company={experience.company}
+                    start={experience.start}
+                    end={experience.end}
+                    destination={experience.id}
+                ></ExperienceCard>      
+            ))}
+        </ListGrid>
+    </div>
+</Layout>
+
+<style>
+    .experiences-container {
+        padding: 60px 150px;
+    }
+
+    /* Tablets */
+    @media (max-width: 1024px) {
+        .experiences-container {
+            padding: 50px 60px;
+        }
+    }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+        .experiences-container {
+            padding: 32px 20px;
+        }
+    }
+</style>

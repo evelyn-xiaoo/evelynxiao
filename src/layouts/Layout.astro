@@ -1,7 +1,11 @@
 ---
+import "../stylesheet/global.css"
+import "../stylesheet/variables.css"
+
 import NavBar from "../components/NavBar.jsx";
+
+const {title, description, preview, background} = Astro.props;
 const currentPath = Astro.url.pathname;
-import background from '../../public/home-background.png';
 ---
 
 <!doctype html>
@@ -9,46 +13,17 @@ import background from '../../public/home-background.png';
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Evelyn Xiao</title>
+    <meta property="og:title" content={title})/>
+    <meta name="description" content={description}/>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" /> 
+    <meta property="og:image" content={preview}/>
   </head>
   <body>
     <NavBar client:only="react" currentPage={currentPath} />
-    <div id="container" class="">
-      <img id="background" src={background.src} alt="" fetchpriority="high" />
+    <div id="background" class={`background-${background}`}>
+    </div>  
+    <div id="container">
       <slot />
     </div>
   </body>
 </html>
-
-<style>
-  html,
-  body {
-    margin: 0;
-    width: 100%;
-    height: 100%;
-  }
-
-  #background {
-		position: fixed;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100%;
-		z-index: -1;
-		filter: blur(100px);
-		overflow: hidden;
-	}
-
-	#container {
-		font-family: Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif;
-		width: 100%;
-    display: flex;
-		justify-content: center;
-		overflow-x: hidden;
-    align-items: center;
-    padding: 2rem;
-	}
-
-</style>
