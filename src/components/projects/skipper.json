@@ -1,0 +1,38 @@
+{
+  "title": "Skipper",
+  "description": "A web application that tracks skipped Spotify songs across listening sessions to help users discover which songs they tend to skip.",
+  "why": "When listening to playlists on Spotify, I sometimes find myself repeatedly skipping certain songs. I wanted to create a way to track these patterns over time and identify which songs I tend to skip rather than relying on memory.",
+  "what": "Skipper is a web application that connects to the Spotify API to monitor a user's currently playing track during listening sessions. The application periodically checks playback information and identifies songs that are skipped before their final 10 seconds. Users can start a listening session and listen to their playlists as usual while Skipper tracks their playback in the background. At the end of a session, users can view the songs they skipped. Skipped-song data is retained across multiple sessions so users can identify recurring patterns in their listening habits.",
+  "tools": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Spotify API"
+  ],
+  "banner": null,
+  "images": [],
+  "captions": [],
+  "id": "skipper",
+  "tags": [
+    "Prototype",
+    "Web Application",
+    "In Progress"
+  ],
+  "status": "In Progress",
+  "relatedExperience": [],
+  "contributions": [
+    "Developed the initial application structure and Spotify authentication flow.",
+    "Integrated the Spotify API to retrieve currently playing track information.",
+    "Implemented periodic playback checks to monitor changes in the currently playing track.",
+    "Designed skip detection logic that identifies when a track changes before its final 10 seconds.",
+    "Developed a dashboard concept for reviewing skipped songs across multiple listening sessions."
+  ],
+  "challengesAndLearnings": "Explored Spotify API integration, playback monitoring, authentication, and the challenges of identifying skipped songs through periodically retrieved playback information.",
+  "outcome": "An in-progress web application prototype with an initial Spotify authentication flow, dashboard, and playback-tracking functionality.",
+  "futurePlans": "Improve skip detection reliability, expand the dashboard to provide more useful listening insights, and continue developing the session history and cross-session analytics.",
+  "links": {
+    "github": "https://github.com/evelyn-xiaoo/skipper",
+    "demo": null,
+    "figma": null
+  }
+}

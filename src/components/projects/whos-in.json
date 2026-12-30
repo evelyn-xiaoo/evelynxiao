@@ -1,0 +1,31 @@
+{
+  "title": "Who's In",
+  "description": "A social activity-planning app that helps friends discover activities, express interest, and coordinate plans.",
+  "why": "Making plans with friends often involves individually asking people whether they want to participate, figuring out who is interested, and coordinating everyone's availability. I wanted to explore a way to make this process easier by giving friends a shared space to post activities and find others who want to join.",
+  "what": "Who's In is a concept for a social activity-planning application. Users can post activities they want to do, including details such as location, preferred dates, and other specifications. Friends can browse these activities through swipeable cards and indicate their interest by swiping right. The person who posted an activity can then choose participants from the interested users. Once a group is established, a scheduling feature would help find a time that works for everyone based on their availability.",
+  "tools": [],
+  "banner": null,
+  "images": [],
+  "captions": [],
+  "id": "whos-in",
+  "tags": [
+    "Concept",
+    "In Progress"
+  ],
+  "status": "Concept",
+  "relatedExperience": [],
+  "contributions": [
+    "Developed the initial concept for a social activity-planning application.",
+    "Identified a swipe-based activity discovery experience for browsing activities posted by friends.",
+    "Outlined a group formation flow that allows activity creators to select participants based on expressed interest.",
+    "Proposed an availability-based scheduling system to help groups find a time that works for everyone."
+  ],
+  "challengesAndLearnings": "",
+  "outcome": "An early-stage application concept with proposed activity discovery, group formation, and scheduling features.",
+  "futurePlans": "Develop wireframes and user flows for the main activity discovery experience, activity creation, group formation, and availability scheduling. Explore how to implement an algorithm that finds the earliest time when all participants are available.",
+  "links": {
+    "github": "https://github.com/evelyn-xiaoo/whosin",
+    "demo": null,
+    "figma": null
+  }
+}

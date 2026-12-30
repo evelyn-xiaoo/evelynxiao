@@ -27,7 +27,7 @@ const projects = projectFiles.map(file => {
                     banner={project.banner}
                     title={project.title}
                     description={project.description}
-                    destination={project.slug}
+                    destination={project.id}
                     tags={project.tags}
                 ></ProjectCard>      
             ))}
@@ -37,10 +37,20 @@ const projects = projectFiles.map(file => {
 
 <style>
     .project-container {
-        padding-top: 60px;
-        padding-bottom: 60px;
-        padding-left: 60px;
-        padding-right: 60px;
+        padding: 60px;
+        display: flex;
         justify-content: center;
+    }
+
+    @media (max-width: 1024px) {
+        .project-container {
+            padding: 50px 40px;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .project-container {
+            padding: 32px 20px;
+        }
     }
 </style>

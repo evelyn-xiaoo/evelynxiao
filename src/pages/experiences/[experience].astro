@@ -1,48 +1,336 @@
 ---
-// filepath: /Users/evelynxiao/Desktop/experiences/Website/evelynxiao/src/pages/experiences/[experience].astro
 import fs from 'fs';
 import path from 'path';
 import Layout from '../../layouts/Layout.astro';
 
 export async function getStaticPaths() {
   const experiencesDir = path.resolve('./src/components/experiences');
-  const experienceFiles = fs.readdirSync(experiencesDir).filter(file => file.endsWith('.json'));
+  const experienceFiles = fs.readdirSync(experiencesDir)
+    .filter(file => file.endsWith('.json'));
 
-  const paths = experienceFiles.map(file => {
-    const experienceData = JSON.parse(fs.readFileSync(path.join(experiencesDir, file), 'utf-8'));
-    return { params: { experience: experienceData.id } };
+  return experienceFiles.map(file => {
+    const experienceData = JSON.parse(
+      fs.readFileSync(path.join(experiencesDir, file), 'utf-8')
+    );
+
+    return {
+      params: { experience: experienceData.id }
+    };
   });
-
-  return paths;
 }
+
 const { experience } = Astro.params;
+
 const experiencesDir = path.resolve('./src/components/experiences');
-const experienceFiles = fs.readdirSync(experiencesDir).filter(file => file.endsWith('.json'));
+const experienceFiles = fs.readdirSync(experiencesDir)
+  .filter(file => file.endsWith('.json'));
+
 const experienceData = experienceFiles
-  .map(file => JSON.parse(fs.readFileSync(path.join(experiencesDir, file), 'utf-8')))
+  .map(file => JSON.parse(
+    fs.readFileSync(path.join(experiencesDir, file), 'utf-8')
+  ))
   .find(data => data.id === experience);
 
 if (!experienceData) {
   throw new Error(`Experience not found: ${experience}`);
 }
 
+const dateRange = `${experienceData.start} ${experienceData.startYear} – ${
+  experienceData.end === 'Present'
+    ? 'Present'
+    : `${experienceData.end} ${experienceData.endYear}`
+}`;
 ---
 
 <Layout
-    title={experienceData.id}
-	description=`Experience page for ${experienceData.title}`
-	background="home"
+  title={experienceData.title}
+  description={`Experience page for ${experienceData.title} at ${experienceData.company}`}
+  background="home"
 >
-    <main>
-        <div id="box" class="row">
-            <div>
-                <h1>{experienceData.title}</h1>
+  <main class="experience-page">
+
+    <!-- Experience Header -->
+    <header class="experience-header">
+        <div class="company-logo">
+            <img
+            src=`../${experienceData.logo}`
+            alt={`${experienceData.company} logo`}
+            />
+        </div>
+        <div class="header-info">
+            <h1>{experienceData.title}</h1>
+
+            <div class="company-info">
+                <h2>{experienceData.company}</h2>
+
+                {experienceData.team && (
+                    <span class="team">
+                        <h2>{experienceData.team}</h2>
+                    </span>
+                )}
             </div>
-            <div>
-                <img src=`../${ experienceData.logo }` alt={experienceData.logo}/>
+
+            <div class="experience-meta">
+            <p class="date">{dateRange}</p>
+
+            {experienceData.tags?.length > 0 && (
+                <div class="tags">
+                {experienceData.tags.map((tag: string) => (
+                    <span class="tag">{tag}</span>
+                ))}
+                </div>
+            )}
             </div>
         </div>
-       
-        <p>{experienceData.team}</p>
-    </main>
+    </header>
+
+
+
+    <!-- Overview -->
+    {experienceData.overview && (
+      <section>
+        <h2>Overview</h2>
+        <p>{experienceData.overview}</p>
+      </section>
+    )}
+
+    <!-- Responsibilities & Contributions -->
+    {experienceData.contributions?.length > 0 && (
+      <section>
+        <h2>Responsibilities & Contributions</h2>
+        <ul>
+          {experienceData.contributions.map((contribution: string) => (
+            <li>{contribution}</li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <!-- Featured Projects -->
+    {experienceData.projects?.length > 0 && (
+      <section>
+        <h2>Featured Projects</h2>
+        <div class="project-list">
+          {experienceData.projects.map((project: string) => (
+            <a href={`/projects/${project}`} class="project-link">
+              {project.replaceAll('-', ' ')}
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Tools & Technologies -->
+    {experienceData.tools?.length > 0 && (
+      <section>
+        <h2>Tools & Technologies</h2>
+        <div class="tools-list">
+          {experienceData.tools.map((tool: string) => (
+            <span class="tool">{tool}</span>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Impact & Outcomes -->
+    {experienceData.impact && (
+      <section>
+        <h2>Impact & Outcomes</h2>
+        <p>{experienceData.impact}</p>
+      </section>
+    )}
+
+    <!-- Professional Growth & Reflection -->
+    {experienceData.reflection && (
+      <section>
+        <h2>Professional Growth & Reflection</h2>
+        <p>{experienceData.reflection}</p>
+      </section>
+    )}
+
+  </main>
 </Layout>
+
+<style>
+
+.experience-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+/* Experience Header */
+.experience-header {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid #ddd;
+}
+
+.company-logo {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 180px;
+  padding: 1.25rem;
+}
+
+.company-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.header-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.header-info h1 {
+  font-size: 2.5rem;
+  line-height: 1.15;
+  margin: 0 0 0.75rem;
+}
+
+.company-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.header-info h2 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+.team {
+  color: #777;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.experience-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.date {
+  color: #777;
+  margin: 0;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.tag,
+.tool {
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  background: #eee;
+  font-size: 0.9rem;
+}
+
+/* General Sections */
+section {
+  margin: 2.5rem 0;
+}
+
+section h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+section p,
+section li {
+  line-height: 1.7;
+}
+
+section ul {
+  padding-left: 1.5rem;
+}
+
+section li {
+  margin-bottom: 0.75rem;
+}
+
+/* Projects */
+.project-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.project-link {
+  padding: 0.75rem 1rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+  text-transform: capitalize;
+  transition: background 0.2s ease;
+}
+
+.project-link:hover {
+  background: #f0f0f0;
+}
+
+/* Tools */
+.tools-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .experience-page {
+    padding: 2rem 1rem;
+  }
+
+  .experience-header {
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: 1rem 0;
+  }
+
+  .company-logo {
+    width: 90px;
+    height: 90px;
+    padding: 0.5rem;
+  }
+
+  .header-info h1 {
+    font-size: 1.75rem;
+  }
+
+  .header-info h2 {
+    font-size: 1.15rem;
+  }
+
+  .company-info {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .experience-meta {
+    gap: 0.5rem;
+  }
+}
+
+</style>

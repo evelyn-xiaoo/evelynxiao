@@ -1,0 +1,43 @@
+
+{
+  "title": "Personal Website",
+  "description": "A personal portfolio web application showcasing my experiences, projects, and growth as a software engineer.",
+  "why": "I wanted to create a centralized place to showcase my technical experiences and projects while having the freedom to design and organize the content myself. Beyond building a portfolio, I wanted to use this project to better understand the software development lifecycle, project management, and the process of building and maintaining an application.",
+  "what": "A personal portfolio website built with Astro, featuring reusable components, experience and project collections, and individual detail pages. The website uses structured JSON files to manage content, with plans to integrate Notion as a content management system while retaining local JSON data as a fallback.",
+  "tools": [
+    "Astro",
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "Git",
+    "GitHub",
+    "Netlify"
+  ],
+  "tags": [
+    "Web Application"
+  ],
+  "id": "personal-website",
+  "banner": null,
+  "images": [],
+  "captions": [],
+  "status": "In Progress",
+  "relatedExperience": null,
+  "contributions": [
+    "Designed and developed the website structure and reusable components.",
+    "Created dynamic experience and project detail pages.",
+    "Organized content using structured JSON data.",
+    "Used Git and GitHub to manage branches and organize development work.",
+    "Planned a future Notion integration while maintaining local JSON data as a fallback."
+  ],
+  "challengesAndLearnings": [
+    "Learning how to structure and organize a larger application.",
+    "Understanding reusable components, dynamic routing, and data relationships.",
+    "Practicing project management, task breakdown, and version control.",
+    "Using AI as a learning resource and technical reference rather than relying on it to make development decisions."
+  ],
+  "futurePlans": "Continue improving the website, complete the project and experience templates, explore Notion integration, and expand the portfolio as I complete more projects.",
+  "links": {
+    "github": "https://github.com/evelyn-xiaoo/personalwebsite-v2",
+    "demo": null
+  }
+}

@@ -50,10 +50,20 @@ const experiences = experienceFiles
 
 <style>
     .experiences-container {
-        padding-top: 60px;
-        padding-bottom: 60px;
-        padding-left: 150px;
-        padding-right: 150px;
-        justify-content: center;
+        padding: 60px 150px;
+    }
+
+    /* Tablets */
+    @media (max-width: 1024px) {
+        .experiences-container {
+            padding: 50px 60px;
+        }
+    }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+        .experiences-container {
+            padding: 32px 20px;
+        }
     }
 </style>

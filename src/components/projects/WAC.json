@@ -1,0 +1,54 @@
+
+{
+  "title": "Wireless Accessory Configuration",
+  "description": "A proof of concept adapting Apple's Wireless Accessory Configuration protocol to simplify Wi-Fi onboarding for Bose in-home products.",
+  "why": "The existing Bose accessory onboarding process required users to select their device, browse available Wi-Fi networks, identify their home network, and manually enter their password. This could become tedious when many networks were available or when passwords were complex or forgotten. I explored Apple's Wireless Accessory Configuration protocol as a way to simplify this experience.",
+  "what": "A proof of concept adapting Apple's Wireless Accessory Configuration implementation to Bose hardware. The solution allows an iOS device to securely share Wi-Fi credentials with an unconfigured Bose accessory. The retrieved credentials are then passed through Bose's Frontdoor API to configure the accessory's network connection.",
+  "tools": [
+    "C",
+    "C++",
+    "Swift",
+    "SwiftUI",
+    "Linux",
+    "Avahi",
+    "Protocol Buffers",
+    "Bose Frontdoor API",
+    "Apple Wireless Accessory Configuration",
+    "Git",
+    "GitHub",
+    "Proxyman"
+  ],
+  "tags": [
+    "Proof of Concept",
+    "Co-op Project"
+  ],
+  "id": "WAC",
+  "banner": "src/assets/projects/WAC/Speaker.avif",
+  "images": [],
+  "captions": [],
+  "status": "Proof of Concept",
+  "relatedExperience": "bose-mobile-applications-engineer",
+  "contributions": [
+    "Adapted Apple's C-based WAC implementation to compile and run on Bose hardware.",
+    "Configured the Makefile and cross-compilation toolchain for the Bose Riviera architecture.",
+    "Replaced Bonjour/mDNS discovery with Avahi.",
+    "Investigated and resolved an MFi Authentication 3 issue involving SHA-256 hashing and the authentication chip.",
+    "Integrated WAC with Bose's Frontdoor API using C++.",
+    "Created Protocol Buffer messages to pass Wi-Fi credentials to Bose network configuration services.",
+    "Used callbacks and semaphore-based synchronization to coordinate credential retrieval and network configuration.",
+    "Developed a sample iOS application demonstrating the simplified onboarding experience."
+  ],
+  "challengesAndLearnings": [
+    "Expanded from mobile application development into embedded software and firmware engineering.",
+    "Learned to configure cross-compilation toolchains for different hardware architectures.",
+    "Developed a deeper understanding of network discovery, authentication, and device communication.",
+    "Debugged issues across application code, networking, firmware interfaces, and hardware authentication.",
+    "Gained experience integrating independently developed components through callbacks and synchronization."
+  ],
+  "outcome": "Developed a working proof of concept demonstrating that Apple's Wireless Accessory Configuration could be adapted to Bose hardware and integrated with Bose's network configuration interfaces. A sample iOS application demonstrated the proposed onboarding experience. The project remained a proof of concept rather than a production implementation.",
+  "futurePlans": "Potential improvements include accessory renaming, support for discovering both 2.4 GHz and 5 GHz networks, investigating intermittent failures to receive the final /configured request, and testing on additional Bose products.",
+  "links": {
+    "github": null,
+    "demo": null
+  }
+}

@@ -1,26 +1,33 @@
 ---
 interface Props {
-  tags: string[];
+    tags?: string[];
 }
 
-const {tags} = Astro.props
+const { tags = [] } = Astro.props;
 ---
 
-<div class="tag-container">
-    {tags.map((tag) => {
-        <span class="tag">
-            <p>{tag}</p>
-        </span>
-    })}
-</div>
+{tags.length > 0 && (
+    <div class="tag-container">
+        {tags.map((tag: string) => (
+            <span class="tag">{tag}</span>
+        ))}
+    </div>
+)}
 
 <style>
     .tag-container {
-        background-color: bisque;
-        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
     }
 
     .tag {
-        
+        display: inline-block;
+        padding: 5px 12px;
+        background-color: #f0f0f0;
+        color: #444;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 500;
     }
 </style>

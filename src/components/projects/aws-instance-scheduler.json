@@ -1,0 +1,48 @@
+
+{
+  "title": "AWS Instance Scheduler",
+  "description": "A web application prototype that automates AWS instance start and shutdown schedules to reduce unnecessary cloud infrastructure costs.",
+  "why": "During my DevSecOps internship at Quest Diagnostics, I learned that instances across more than 250 AWS accounts were frequently left running outside working hours, particularly in development, testing, and QA environments. This resulted in unnecessary cloud operational costs. The goal was to automate instance scheduling and reduce the need for employees to manually manage their resources.",
+  "what": "A web application that allows employees to request automated AWS instance schedules by specifying the days and times instances should start and shut down. CloudOps reviews requests before schedules are activated. Employees can view existing schedules, request modifications, and monitor the current running status of scheduled instances.",
+  "tools": [
+    "HTML",
+    "CSS",
+    "TypeScript",
+    "Angular",
+    "AWS",
+    "DynamoDB",
+    "REST APIs",
+    "Terraform",
+    "AWS CloudFormation"
+  ],
+  "tags": [
+    "Working Prototype",
+    "Internship Project"
+  ],
+  "id": "aws-instance-scheduler",
+  "banner": null,
+  "images": [],
+  "captions": [],
+  "status": "Working Prototype",
+  "relatedExperience": "quest-devsecops-intern",
+  "contributions": [
+    "Developed the front end using Angular and TypeScript.",
+    "Integrated REST APIs and DynamoDB functionality for schedule submissions, modifications, and retrieval.",
+    "Implemented a Hub-and-Spoke model for centralized scheduling across designated AWS accounts.",
+    "Developed interfaces for schedule requests, schedule management, and instance status monitoring.",
+    "Collaborated with the UI/UX team to incorporate company branding.",
+    "Presented the prototype and estimated cost-saving opportunities to Quest leadership."
+  ],
+  "challengesAndLearnings": [
+    "Learned how cloud infrastructure is managed across multiple AWS accounts.",
+    "Gained experience connecting front-end interfaces with backend APIs and databases.",
+    "Developed an understanding of centralized cloud resource management.",
+    "Learned to account for employees working across different time zones when designing scheduling workflows."
+  ],
+  "outcome": "Presented a working prototype to Quest leadership, including the CIO and head of DevSecOps. Using realistic data, the proposed scheduling approach demonstrated an estimated savings opportunity of approximately 25% by shutting down non-production environments during specified weekend hours. These savings were projected, not realized, because the application was not deployed during the internship.",
+  "futurePlans": "Further development and potential expansion to other cloud operational platforms were discussed with leadership.",
+  "links": {
+    "github": null,
+    "demo": null
+  }
+}

@@ -21,9 +21,7 @@
     "Developed a sample iOS application demonstrating a simplified accessory onboarding experience."
   ],
   "projects": [
-    "utm-implementation",
-    "berlin-proof-of-concept",
-    "wireless-accessory-configuration"
+    "WAC"
   ],
   "tools": [
     "Swift",
@@ -40,7 +38,6 @@
     "Proxyman"
   ],
   "impact": "Developed three project deliverables, including a working WAC proof of concept demonstrating the feasibility of simplifying Bose accessory onboarding without requiring manual Wi-Fi password entry.",
-  "reflection": "Expanded from mobile application development into embedded systems and firmware engineering. Developed experience debugging across software and hardware layers, collaborating across engineering disciplines, documenting technical findings, and navigating unfamiliar technologies.",
-  "slug": "bose-mobile"
+  "reflection": "Expanded from mobile application development into embedded systems and firmware engineering. Developed experience debugging across software and hardware layers, collaborating across engineering disciplines, documenting technical findings, and navigating unfamiliar technologies."
 
 }

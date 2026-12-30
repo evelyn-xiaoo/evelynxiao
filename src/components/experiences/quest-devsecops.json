@@ -33,6 +33,5 @@
     "AWS CloudFormation"
   ],
   "impact": "Demonstrated a potential 25% savings opportunity by scheduling non-production environments to shut down during specified periods. The project received interest from leadership for further development and potential expansion to other cloud operational platforms.",
-  "reflection": "To be developed.",
-  "slug": "quest-devsecops"
+  "reflection": "To be developed."
 }
