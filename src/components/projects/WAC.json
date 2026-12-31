@@ -23,7 +23,7 @@
     "Co-op Project"
   ],
   "id": "WAC",
-  "banner": "src/assets/projects/WAC/Speaker.avif",
+  "banner": "public/projects/WAC/Speaker.avif",
   "images": [],
   "captions": [],
   "status": "Proof of Concept",

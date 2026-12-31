@@ -10,7 +10,7 @@
     "Xcode",
     "Firebase"
   ],
-  "banner": "src/assets/projects/snipe/snipe-banner.png",
+  "banner": "public/projects/snipe/snipe-banner.png",
   "images": [
     "src/assets/snipe/snipe-1.png",
     "src/assets/snipe/snipe-2.png",
