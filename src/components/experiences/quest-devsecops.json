@@ -1,7 +1,7 @@
 {
   "id": "quest-devsecops-intern",
   "company": "Quest Diagnostics Incorporated",
-  "logo": "public/experiences/quest.png",
+  "logo": "/experiences/quest.png",
   "title": "DevSecOps Intern",
   "team": "DevSecOps",
   "tags": ["Internship"],
