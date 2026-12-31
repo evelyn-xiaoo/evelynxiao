@@ -1,0 +1,135 @@
+
+.interactive-background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: #ffffff;
+    z-index: -1;
+    pointer-events: none;
+    isolation: isolate;
+}
+
+/* Base blob styling */
+.blob {
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    border-radius: 50%;
+
+    filter: blur(100px);
+    opacity: 0.65;
+
+    transform: translate(
+        calc(-50% + var(--mouse-x, 0px)),
+        calc(-50% + var(--mouse-y, 0px))
+    );
+
+    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+
+/* Individual blobs */
+.blob-one {
+    width: 650px;
+    height: 650px;
+    background: radial-gradient(
+        circle,
+        rgba(147, 197, 253, 0.75) 0%,
+        rgba(191, 219, 254, 0.45) 100%,
+        transparent 100%
+    );
+    animation: float-one 24s ease-in-out infinite alternate;
+}
+
+.blob-two {
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(
+        circle,
+        rgba(125, 211, 252, 0.65) 0%,
+        rgba(186, 230, 253, 0.4) 100%,
+        transparent 100%
+    );
+    animation: float-two 30s ease-in-out infinite alternate;
+}
+
+.blob-three {
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(
+        circle,
+        rgba(26, 118, 255, 0.5) 0%,
+        rgba(199, 225, 254, 0.35) 100%,
+        transparent 100%
+    );
+    animation: float-three 28s ease-in-out infinite alternate;
+}
+
+.blob-four {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(
+        circle,
+        rgba(103, 186, 235, 0.55) 0%,
+        rgba(186, 230, 253, 0.35) 100%,
+        transparent 100%
+    );
+    animation: float-four 26s ease-in-out infinite alternate;
+}
+
+.blob-five {
+    width: 650px;
+    height: 650px;
+    background: radial-gradient(
+        circle,
+        rgba(191, 219, 254, 0.65) 0%,
+        rgba(224, 242, 254, 0.4) 100%,
+        transparent 100%
+    );
+    animation: float-five 32s ease-in-out infinite alternate;
+}
+
+/* Floating animations */
+@keyframes float-one {
+    from { margin-left: -5%; margin-top: -3%; }
+    to { margin-left: 8%; margin-top: 8%; }
+}
+
+@keyframes float-two {
+    from { margin-left: -8%; margin-top: 5%; }
+    to { margin-left: 5%; margin-top: -8%; }
+}
+
+@keyframes float-three {
+    from { margin-left: 5%; margin-top: -5%; }
+    to { margin-left: -8%; margin-top: 8%; }
+}
+
+@keyframes float-four {
+    from { margin-left: -5%; margin-top: 5%; }
+    to { margin-left: 5%; margin-top: -5%; }
+}
+
+@keyframes float-five {
+    from { margin-left: 5%; margin-top: -8%; }
+    to { margin-left: -5%; margin-top: 5%; }
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    .blob {
+        width: 400px;
+        height: 400px;
+        filter: blur(90px);
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .blob {
+        animation: none;
+    }
+}

@@ -45,3 +45,12 @@ a {
   background-repeat: no-repeat;
   z-index: -1;
 }
+
+h1 {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: bold;
+}
+
+p {
+  font-family: 'IBM Plex Mono', monospace;
+}

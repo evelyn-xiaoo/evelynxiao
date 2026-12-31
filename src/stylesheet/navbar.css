@@ -9,32 +9,36 @@
 }
 
 .nav-link {
-    color: white;
+    color: rgb(59, 62, 81);
     font-size: 1rem;
     padding: 0.5rem 1rem;
 }
 
 .active-self {
-    color: #fff3b5;
+    color: rgb(106, 173, 255);
 }
 
 .navbar-brand {
     font-family: "PT Seriff";
-    color: white;
+    color: rgb(23, 46, 255);
     font-size: 2rem;
     margin-left: 2rem;
 }
 
 .navbar-brand:hover {
-    color: white;
+    color: silver;
 }
 
 .nav-item {
     align-self: flex-end;
 }
 
+.nav-item a {
+    font-family: 'IBM Plex Mono', monospace;
+}
+
 .nav-item a:hover {
-    color: rgb(147, 196, 182);
+    color: rgb(23, 46, 255);
 }
 
 .navbar-toggler-icon {

@@ -1,22 +1,163 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
 import 'bootstrap/dist/css/bootstrap.min.css';
+
+const titles = [
+    'Silver 2 in Valorant',
+    'Photographer',
+    'YouTuber',
+    'Journaler',
+    'Notion enthusiast',
+    '🇭🇰 + 🇨🇳 + 🇺🇸'
+];
 ---
 
 <Layout
-	title="Welcome🫧"
-	description="Welcome page for Evelyn Xiao's personal website"
-	background="home"
+    title="Welcome 🫧"
+    description="Welcome page for Evelyn Xiao's personal website"
+    background="home"
 >
-	<div class="project-container">
-		<Welcome />
-	</div>
+    <main class="homepage">
+        <div class="intro">
+            <p class="welcome-text">welcome!</p>
+            <p class="name-intro">my name is</p>
+            <h1>Evelyn Xiao</h1>
+
+            <div class="title-carousel">
+				<div class="carousel-track">
+					{titles.map((title) => (
+						<div class="carousel-item">{title}</div>
+					))}
+					<div class="carousel-item">{titles[0]}</div>
+				</div>
+			</div>
+        </div>
+    </main>
 </Layout>
 
 <style>
-    .project-container {
-        padding: 2rem;
-        justify-content: center;
+    :global(body) {
+		margin: 0;
+		padding: 0;
+		width: 100%;
+		height: 100%;
+		overflow: hidden;
+	}
+
+	.homepage {
+		width: 100%;
+		height: 100vh;
+		height: 100dvh;
+		overflow: hidden;
+
+		display: flex;
+		align-items: center;
+		justify-content: center;
+
+		padding: 2rem;
+		padding-bottom: 10%;
+		box-sizing: border-box;
+	}
+
+    .intro {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .welcome-text,
+    .name-intro {
+        margin: 0;
+        font-size: 1.2rem;
+        letter-spacing: 0.12em;
+        font-weight: 300;
+		color: white;
+    }
+
+    .name-intro {
+        margin-top: 0.5rem;
+    }
+
+    .intro h1 {
+        font-size: clamp(3rem, 8vw, 6rem);
+        font-weight: 600;
+        margin: 0.5rem 0 1.5rem;
+		color: white;
+		text-shadow:
+        1px 2px 3px rgba(80, 100, 125, 0.2),
+        0px 0px 8px rgba(160, 190, 220, 0.15);
+    }
+
+   .title-carousel {
+		height: 2.5rem;
+		overflow: hidden;
+		position: relative;
+		width: 100%;
+	}
+
+	.carousel-track {
+		display: flex;
+		flex-direction: column;
+		animation: rotate-titles 15s infinite;
+	}
+
+	.carousel-item {
+		flex: 0 0 2.5rem;
+		height: 2.5rem;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		white-space: nowrap;
+		font-size: 1.15rem;
+		font-weight: 400;
+		letter-spacing: 0.05em;
+		color: white;
+	}
+
+	@keyframes rotate-titles {
+		0%, 14% {
+			transform: translateY(0);
+		}
+
+		16.66%, 30.66% {
+			transform: translateY(-2.5rem);
+		}
+
+		33.33%, 47.33% {
+			transform: translateY(-5rem);
+		}
+
+		50%, 64% {
+			transform: translateY(-7.5rem);
+		}
+
+		66.66%, 80.66% {
+			transform: translateY(-10rem);
+		}
+
+		83.33%, 97.33% {
+			transform: translateY(-12.5rem);
+		}
+
+		100% {
+			transform: translateY(-15rem);
+		}
+	}
+
+    @media (prefers-reduced-motion: reduce) {
+        .carousel-track {
+            animation: none;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .intro h1 {
+            font-size: 3rem;
+        }
+
+        .welcome-text,
+        .name-intro {
+            font-size: 1rem;
+        }
     }
 </style>

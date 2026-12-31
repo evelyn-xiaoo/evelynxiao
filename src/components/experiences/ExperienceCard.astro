@@ -14,7 +14,7 @@ const {logo, tags, title, company, start, end, destination} = Astro.props;
         </div>
         <div class="experience-info">
             <h2>{title}</h2>
-            <h2>{company}</h2>
+            <h2 class="company">{company}</h2>
             <Tag tags={tags}></Tag>
         </div>
     </a>
@@ -59,6 +59,15 @@ const {logo, tags, title, company, start, end, destination} = Astro.props;
         justify-content: center;
         margin: 10px;
     }
+
+    .company {
+        font-family: Arial, sans-serif;
+        font-size: 0.75rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        opacity: 0.6;
+    }
+    
 
     @media (max-width: 600px) {
         .experience-card {
