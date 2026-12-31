@@ -18,7 +18,7 @@
     "Personal Project"
   ],
   "id": "personal-website",
-  "banner": "public/projects/website/website.png",
+  "banner": "/projects/website/website.png",
   "images": [],
   "captions": [],
   "status": "In Progress",
