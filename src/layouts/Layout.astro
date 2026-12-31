@@ -3,6 +3,7 @@ import "../stylesheet/global.css"
 import "../stylesheet/variables.css"
 
 import NavBar from "../components/NavBar.jsx";
+import InteractiveBackground from "../components/background/InteractiveBackground";
 
 const {title, description, preview, background} = Astro.props;
 const currentPath = Astro.url.pathname;
@@ -20,8 +21,7 @@ const currentPath = Astro.url.pathname;
   </head>
   <body>
     <NavBar client:only="react" currentPage={currentPath} />
-    <div id="background" class={`background-${background}`}>
-    </div>  
+    <InteractiveBackground client:load />
     <div id="container">
       <slot />
     </div>
