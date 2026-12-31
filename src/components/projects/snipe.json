@@ -10,17 +10,8 @@
     "Xcode",
     "Firebase"
   ],
-  "banner": "public/projects/snipe/snipe-banner.png",
-  "images": [
-    "src/assets/snipe/snipe-1.png",
-    "src/assets/snipe/snipe-2.png",
-    "src/assets/snipe/snipe-3.png",
-    "src/assets/snipe/snipe-4.png",
-    "src/assets/snipe/snipe-5.png",
-    "src/assets/snipe/snipe-6.png",
-    "src/assets/snipe/snipe-7.png",
-    "src/assets/snipe/snipe-8.png"
-  ],
+  "banner": "/projects/snipe/snipe-banner.png",
+  "images": [],
   "captions": [
     "Snipe Home",
     "Snipe Profile",

@@ -2,7 +2,7 @@
 {
   "id": "bose-mobile-applications-engineer",
   "company": "Bose Corporation",
-  "logo": "public/experiences/bose.png",
+  "logo": "/experiences/bose.png",
   "title": "Mobile Applications Engineer Co-op",
   "team": "MAUI - Team Carbon/Krypton",
   "tags": ["Co-op"],

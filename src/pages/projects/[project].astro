@@ -39,7 +39,7 @@ const hasItems = (value: string) => Array.isArray(value) && value.length > 0;
             {projectData.banner && (
                 <img
                     class="project-banner"
-                    src={`../${projectData.banner}`}
+                    src={`${projectData.banner}`}
                     alt={`${projectData.title} banner`}
                 />
             )}
