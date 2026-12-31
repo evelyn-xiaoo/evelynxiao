@@ -2,43 +2,46 @@
 ---
 interface Props {
     tags?: string[];
+    href?: string;
+    label?: string;
+    icon?: string;
+    target?: string;
 }
 
-const { tags = [] } = Astro.props;
-
+const {
+    tags = [],
+    href,
+    label,
+    icon,
+    target = "_blank"
+} = Astro.props;
 
 function getTagClass(tag: string) {
     const value = tag.toLowerCase();
 
-    // Status
     if (value === "in progress") return "tag-status-progress";
     if (value === "completed") return "tag-status-completed";
 
-    // Project Type
     if (["internship project", "co-op project"].includes(value)) {
         return "tag-type-internship";
     }
     if (value === "personal project") return "tag-type-personal";
     if (value === "hackathon") return "tag-type-hackathon";
 
-    // Experience Type
     if (["internship", "co-op"].includes(value)) {
         return "tag-experience-internship";
     }
     if (value === "full-time") return "tag-experience-fulltime";
 
-    // Platform
     if (value === "web application") return "tag-platform-web";
     if (value === "mobile application") return "tag-platform-mobile";
 
-    // Project Stage
     if (["working prototype", "proof of concept", "prototype"].includes(value)) {
         return "tag-stage";
     }
 
     return "tag-default";
 }
-
 ---
 
 {tags.length > 0 && (
@@ -49,6 +52,18 @@ function getTagClass(tag: string) {
     </div>
 )}
 
+{href && label && (
+    <a
+        class="tag tag-link"
+        href={href}
+        target={target}
+        rel={target === "_blank" ? "noopener noreferrer" : undefined}
+    >
+        {icon && <img src={icon} alt="" class="tag-icon" />}
+        <span>{label}</span>
+    </a>
+)}
+
 <style>
     .tag-container {
         display: flex;
@@ -57,83 +72,45 @@ function getTagClass(tag: string) {
     }
 
     .tag {
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
         padding: 5px 12px;
         border-radius: 20px;
         font-size: 0.8rem;
         font-weight: 500;
+        line-height: 1.4;
     }
 
-    /* Status */
-    .tag-status-progress {
-        background-color: #fef3c7;
-        color: #92400e;
-    }
+    .tag-status-progress { background-color: #ffedd5; color: #9a3412; }
+    .tag-status-completed { background-color: #dcfce7; color: #166534; }
+    .tag-type-internship { background-color: #fef3c7; color: #92400e; }
+    .tag-type-personal { background-color: #fce7f3; color: #9d174d; }
+    .tag-type-hackathon { background-color: #ede9fe; color: #5b21b6; }
+    .tag-experience-internship { background-color: #fef3c7; color: #92400e; }
+    .tag-experience-fulltime { background-color: #dcfce7; color: #166534; }
+    .tag-platform-web { background-color: #dbeafe; color: #1e40af; }
+    .tag-platform-mobile { background-color: #ffedd5; color: #9a3412; }
+    .tag-stage { background-color: #ccfbf1; color: #115e59; }
+    .tag-default { background-color: #f3f4f6; color: #4b5563; }
 
-    .tag-status-completed {
-        background-color: #dcfce7;
-        color: #166534;
-    }
-
-    /* Project Type */
-    .tag-type-internship {
-        background-color: #fef3c7;
-        color: #92400e;
-    }
-
-    .tag-type-personal {
-        background-color: #fce7f3;
-        color: #9d174d;
-    }
-
-    .tag-type-hackathon {
-        background-color: #ede9fe;
-        color: #5b21b6;
-    }
-
-    /* Platform */
-    .tag-platform-web {
-        background-color: #dbeafe;
-        color: #1e40af;
-    }
-
-    .tag-platform-mobile {
-        background-color: #ffedd5;
-        color: #9a3412;
-    }
-
-    /* Project Stage */
-    .tag-stage {
-        background-color: #ccfbf1;
-        color: #115e59;
-    }
-
-    /* Default */
-    .tag-default {
+    .tag-link {
         background-color: #f3f4f6;
         color: #4b5563;
+        text-decoration: none;
+        transition: opacity 0.2s ease;
     }
 
-    /* Status */
-    .tag-status-progress {
-        background-color: #ffedd5;
-        color: #9a3412;
+    .tag-link:hover {
+        opacity: 0.7;
     }
 
-    .tag-status-completed {
-        background-color: #dcfce7;
-        color: #166534;
+    .tag-icon {
+        display: block;
+        width: 15px;
+        height: 15px;
+        flex-shrink: 0;
+        object-fit: contain;
     }
-
-    /* Experience Type */
-    .tag-experience-internship {
-        background-color: #fef3c7;
-        color: #92400e;
-    }
-
-    .tag-experience-fulltime {
-        background-color: #dcfce7;
-        color: #166534;
-    }
-
 </style>

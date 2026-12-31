@@ -1,0 +1,48 @@
+---
+import polaroid from "../../assets/about-me/polaroid.png";
+
+const { headshot } = Astro.props;
+---
+
+<div class="photo-container">
+    <div class="photo-window">
+        <img class="photo" src={headshot} alt="Profile photo" />
+    </div>
+    <img class="polaroid" src={polaroid.src} alt="" />
+</div>
+
+<style>
+    .photo-container {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 3 / 4;
+    }
+
+    .photo-window {
+        position: absolute;
+        top: 5%;
+        left: 4%;
+        width: 85%;
+        height: 70%;
+        overflow: hidden;
+        z-index: 1;
+    }
+
+    .photo {
+        width: 85%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .polaroid {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 2;
+        width: 80%;
+        height: 85%;
+        object-fit: fill;
+        pointer-events: none;
+    }
+</style>
